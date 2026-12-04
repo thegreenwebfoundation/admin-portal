@@ -9,7 +9,6 @@ dependencies = [
     "awscli-plugin-endpoint>=0.4",
     "boto3>=1.35.54",
     "db-to-sqlite>=1.5",
-    "django-anymail[mailgun]>=12.0",
     "django-countries>=7.6.1",
     "django-dirtyfields~=1.9.7",
     "django-dramatiq==0.10.0",
@@ -74,12 +73,13 @@ dependencies = [
     "urllib3>=2.2.3",
     "httpx>=0.28.1",
     "pytest-httpx>=0.35.0",
-    "carbon-txt[all]==0.0.29",
+    "carbon-txt[all]==0.0.31",
     "truststore>=0.10.4",
     "brevo-python>=1.2.0",
     "altair>=6.0.0",
     "django-http-compression[brotli]>=1.4.0",
-    "setuptools<81",
+    "setuptools<85",
+    "django-anymail[brevo]>=15.3",
 ]
 
 [dependency-groups]

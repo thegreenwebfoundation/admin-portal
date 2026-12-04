@@ -19,7 +19,6 @@ jobs:
     env:
       ANSIBLE_STDOUT_CALLBACK: yaml
       PYTHONDONTWRITEBYTECODE: 1
-      MAILGUN_API_KEY: ${{ secrets.MAILGUN_API_KEY }}
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       DATABASE_URL_READ_ONLY: ${{ secrets.DATABASE_URL_READ_ONLY }}
       EXPLORER_TOKEN: ${{ secrets.EXPLORER_TOKEN }}
