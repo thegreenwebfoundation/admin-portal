@@ -7,9 +7,9 @@ RUN apt-get update
 RUN apt-get upgrade --yes
 
 # Install nodejs, so we are able to generate our front end bundles with tailwind
-RUN curl https://deb.nodesource.com/setup_18.x > /tmp/setup_18.x.sh
-RUN bash /tmp/setup_18.x.sh
-RUN apt-get install nodejs --no-install-recommends --yes
+RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+    && apt-get install -y --no-install-recommends nodejs \
+    && rm -rf /var/lib/apt/lists/*
 
 # Delete cached files we don't need anymore
 RUN apt-get clean
@@ -23,7 +23,7 @@ RUN useradd deploy --create-home && mkdir /app $VIRTUAL_ENV && chown -R deploy /
 
 WORKDIR /app
 
-# Adding the virtual environment to the path saves us needing to 
+# Adding the virtual environment to the path saves us needing to
 # run `source /app/.venv/bin/activate`, and adding python path
 # makes it easier to run manage.py commands
 ENV PATH=$VIRTUAL_ENV/bin:$PATH \
@@ -55,8 +55,8 @@ RUN python ./manage.py tailwind install
 RUN python ./manage.py tailwind build
 
 # Install the other node dependencies
-# TODO: we might not need node in production *at all* if we can generate 
-# the static files in the build step. Investigate if this results 
+# TODO: we might not need node in production *at all* if we can generate
+# the static files in the build step. Investigate if this results
 # in meaningful savings on the final image size
 WORKDIR /app
 RUN cd ./src/apps/theme/static_src/ && \

@@ -1,4 +1,14 @@
 ---
+- name: Remove stale NodeSource apt repository
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop:
+    - /etc/apt/sources.list.d/nodesource.list
+    - /etc/apt/sources.list.d/nodesource.sources
+  become: true
+  tags: [python]
+
 - name: Add apt repository for recent version of python with Deadsnakes
   ansible.builtin.apt_repository:
     repo: ppa:deadsnakes
@@ -33,6 +43,17 @@
   become: true
   when: install_system_reqs is true
   tags: [mariadb]
+
+- name: Install build tooling for python native extensions
+  ansible.builtin.apt:
+    pkg:
+      - clang
+      - pkg-config
+    state: present
+    update_cache: true
+  become: true
+  when: install_system_reqs is true
+  tags: [python]
 
 - name: Check if FNM is already installed
   ansible.builtin.stat:
