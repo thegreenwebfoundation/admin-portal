@@ -6,6 +6,7 @@ from sentry_sdk.integrations.django import DjangoIntegration
 ANYMAIL = {
     "BREVO_API_KEY": env("BREVO_API_KEY"),
 }
+
 EMAIL_BACKEND = "anymail.backends.brevo.EmailBackend"
 
 ALLOWED_HOSTS = [
