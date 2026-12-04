@@ -4,11 +4,10 @@ from sentry_sdk.integrations.django import DjangoIntegration
 
 
 ANYMAIL = {
-    "MAILGUN_API_KEY": env("MAILGUN_API_KEY"),  # noqa
-    "MAILGUN_SENDER_DOMAIN": "mg.thegreenwebfoundation.org",
-    "MAILGUN_API_URL": "https://api.eu.mailgun.net/v3",
+    "BREVO_API_KEY": env("BREVO_API_KEY"),
 }
-EMAIL_BACKEND = "anymail.backends.mailgun.EmailBackend"
+
+EMAIL_BACKEND = "anymail.backends.brevo.EmailBackend"
 
 ALLOWED_HOSTS = [
     "localhost",
@@ -61,7 +60,7 @@ sentry_sample_rate = os.environ.get("SENTRY_SAMPLE_RATE", 0)  # noqa
 
 def filter_sentry(event, hint):
     """
-    Filter out noisy errors from pika, the underlying 
+    Filter out noisy errors from pika, the underlying
     rabbitmq library that we know are caught by Dramatiq and retried
     """
 
