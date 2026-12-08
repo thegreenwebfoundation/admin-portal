@@ -9,7 +9,6 @@ dependencies = [
     "awscli-plugin-endpoint>=0.4",
     "boto3>=1.35.54",
     "db-to-sqlite>=1.5",
-    "django-anymail[mailgun]>=12.0",
     "django-countries>=7.6.1",
     "django-dirtyfields~=1.9.7",
     "django-dramatiq==0.10.0",
@@ -80,11 +79,13 @@ dependencies = [
     "altair>=6.0.0",
     "django-http-compression[brotli]>=1.4.0",
     "setuptools<85",
+    "django-anymail[brevo]>=15.3",
 ]
 
 [dependency-groups]
 dev = [
     "ansible-core<=2.18",
+    "ansible>=11,<12",
     "ansible-lint>=6.8.7",
     "black>=24.10.0",
     "coverage>=7.6.4",
