@@ -191,6 +191,7 @@ class GreenDomainSerializer(serializers.ModelSerializer):
             "green",
             "hosted_by_id",
             "modified",
+            "added_via_carbontxt",
         ]
 
 
