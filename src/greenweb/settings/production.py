@@ -87,7 +87,6 @@ if SENTRY_DSN:
         # We assume that is a user is logged in, we want to be able
         # to see who is having a bad day, so we can contact them and
         # at least apologise about the broken site
-        send_default_pii=True,
         before_send=filter_sentry,
     )
 
